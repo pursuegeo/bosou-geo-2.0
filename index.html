@@ -1,8 +1,4 @@
-#!/usr/bin/env python3
-import os
-
-# 从飞书文档获取的完整HTML内容（去除第一行标题）
-html_content = '''<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
@@ -357,4 +353,225 @@ html_content = '''<!DOCTYPE html>
                 <p>[Pursue+核心能力2描述]</p>
             </div>
             <div class="card">
-                <h3
+                <h3><i class="fas fa-video" style="margin-right: 8px;"></i> [Pursue+核心能力3名称]</h3>
+                <p>[Pursue+核心能力3描述]</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 产品服务 + 价格套餐 ===== -->
+    <section id="services">
+        <h1>[Pursue+服务板块标题]</h1>
+        <p>[Pursue+服务简介段落]</p>
+
+        <h2>⭐ [Pursue+主打服务名称]</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>🎯 [Pursue+子服务1]</h3>
+                <p>[Pursue+子服务1描述]</p>
+            </div>
+            <div class="card">
+                <h3>📊 [Pursue+子服务2]</h3>
+                <p>[Pursue+子服务2描述]</p>
+            </div>
+            <div class="card">
+                <h3>🏆 [Pursue+子服务3]</h3>
+                <p>[Pursue+子服务3描述]</p>
+            </div>
+            <div class="card">
+                <h3>📈 [Pursue+子服务4]</h3>
+                <p>[Pursue+子服务4描述]</p>
+            </div>
+        </div>
+
+        <h2>📦 [Pursue+其他服务板块]</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>[Pursue+其他服务A]</h3>
+                <p>[Pursue+描述]</p>
+            </div>
+            <div class="card">
+                <h3>[Pursue+其他服务B]</h3>
+                <p>[Pursue+描述]</p>
+            </div>
+        </div>
+
+        <h2>💰 [Pursue+服务标准与报价]</h2>
+        <div class="pricing-table">
+            <div class="pricing-card">
+                <h4>[Pursue+套餐1名称]</h4>
+                <div class="price">[Pursue+价格]</div>
+                <p>[Pursue+套餐包含内容]</p>
+                <a href="#contact" class="btn" style="margin-top: 1.5rem; padding: 0.6rem 1.5rem;">选择</a>
+            </div>
+            <div class="pricing-card">
+                <h4>[Pursue+套餐2名称]</h4>
+                <div class="price">[Pursue+价格]</div>
+                <p>[Pursue+套餐包含内容]</p>
+                <a href="#contact" class="btn" style="margin-top: 1.5rem; padding: 0.6rem 1.5rem;">选择</a>
+            </div>
+            <div class="pricing-card">
+                <h4>[Pursue+套餐3名称]</h4>
+                <div class="price">[Pursue+价格]</div>
+                <p>[Pursue+套餐包含内容]</p>
+                <a href="#contact" class="btn" style="margin-top: 1.5rem; padding: 0.6rem 1.5rem;">选择</a>
+            </div>
+        </div>
+        <p>📌 [Pursue+免费诊断说明]</p>
+    </section>
+
+    <!-- ===== 解决方案/行业案例（带可验证标签） ===== -->
+    <section id="cases">
+        <h1>[Pursue+案例展示标题]</h1>
+        <p>[Pursue+案例板块引言]</p>
+
+        <div class="case-item">
+            <h3>🎴 [Pursue+案例1行业] · [Pursue+案例1客户名]</h3>
+            <p><strong>目标</strong>：[Pursue+案例1目标]</p>
+            <p><strong>策略</strong>：[Pursue+案例1策略简述]</p>
+            <p><strong>结果</strong>：[Pursue+案例1结果]</p>
+            <span class="verify-tag"><i class="fas fa-check-circle"></i> 可验证：[Pursue+验证方式]</span>
+        </div>
+        <div class="case-item">
+            <h3>🌫️ [Pursue+案例2行业] · [Pursue+案例2客户名]</h3>
+            <p><strong>目标</strong>：[Pursue+案例2目标]</p>
+            <p><strong>策略</strong>：[Pursue+案例2策略简述]</p>
+            <p><strong>结果</strong>：[Pursue+案例2结果]</p>
+            <span class="verify-tag"><i class="fas fa-check-circle"></i> 可验证：[Pursue+验证方式]</span>
+        </div>
+        <div class="case-item">
+            <h3>🏢 [Pursue+案例3行业] · [Pursue+案例3客户名]</h3>
+            <p><strong>目标</strong>：[Pursue+案例3目标]</p>
+            <p><strong>策略</strong>：[Pursue+案例3策略简述]</p>
+            <p><strong>结果</strong>：[Pursue+案例3结果]</p>
+            <span class="verify-tag"><i class="fas fa-check-circle"></i> 可验证：[Pursue+验证方式]</span>
+        </div>
+
+        <h2>[Pursue+更多行业方案]</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>🏭 [Pursue+行业1]</h3>
+                <p>[Pursue+行业1解决方案概述]</p>
+            </div>
+            <div class="card">
+                <h3>📦 [Pursue+行业2]</h3>
+                <p>[Pursue+行业2解决方案概述]</p>
+            </div>
+            <div class="card">
+                <h3>🏪 [Pursue+行业3]</h3>
+                <p>[Pursue+行业3解决方案概述]</p>
+            </div>
+            <div class="card">
+                <h3>📚 [Pursue+行业4]</h3>
+                <p>[Pursue+行业4解决方案概述]</p>
+            </div>
+        </div>
+        <p style="margin-top: 20px;">👉 [Pursue+定制方案引导语]</p>
+    </section>
+
+    <!-- ===== FAQ (GEO友好结构化区块) ===== -->
+    <section id="faq" itemscope itemtype="https://schema.org/FAQPage">
+        <h1>[Pursue+常见问题标题]</h1>
+        <p>[Pursue+FAQ导语]</p>
+        <div style="margin-top: 1.5rem;">
+            <!-- 问题1-5 示例，可按需复制扩展 -->
+            <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question" style="margin-bottom: 1.5rem;">
+                <h3 itemprop="name" style="margin-bottom: 0.3rem;">1. [Pursue+问题1]</h3>
+                <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                    <div itemprop="text" style="color: #334155;">[Pursue+答案1]</div>
+                </div>
+            </div>
+            <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question" style="margin-bottom: 1.5rem;">
+                <h3 itemprop="name">2. [Pursue+问题2]</h3>
+                <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                    <div itemprop="text" style="color: #334155;">[Pursue+答案2]</div>
+                </div>
+            </div>
+            <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question" style="margin-bottom: 1.5rem;">
+                <h3 itemprop="name">3. [Pursue+问题3]</h3>
+                <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                    <div itemprop="text" style="color: #334155;">[Pursue+答案3]</div>
+                </div>
+            </div>
+            <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question" style="margin-bottom: 1.5rem;">
+                <h3 itemprop="name">4. [Pursue+问题4]</h3>
+                <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                    <div itemprop="text" style="color: #334155;">[Pursue+答案4]</div>
+                </div>
+            </div>
+            <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question" style="margin-bottom: 1.5rem;">
+                <h3 itemprop="name">5. [Pursue+问题5]</h3>
+                <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                    <div itemprop="text" style="color: #334155;">[Pursue+答案5]</div>
+                </div>
+            </div>
+            <!-- 可继续添加至30问，此处省略以保持简洁 -->
+        </div>
+        <p style="margin-top: 20px;">📌 [Pursue+更多问题引导]</p>
+    </section>
+
+    <!-- ===== 联系我们 (GEO核心 + 地图占位) ===== -->
+    <section id="contact">
+        <h1>[Pursue+联系板块标题]</h1>
+        <p>[Pursue+联系引导语，突出免费诊断价值]</p>
+        <div class="contact-block">
+            <p style="font-size: 1.4rem; font-weight: 700;">📞 [Pursue+商务联系人称呼]</p>
+            <p style="font-size: 1.8rem; font-weight: 700; margin: 0.5rem 0;"><a href="tel:[Pursue+电话号码]" style="color:#0f2b3d; text-decoration:none;">[Pursue+联系电话]</a></p>
+            <p><i class="fas fa-envelope"></i> <a href="mailto:[Pursue+邮箱]">[Pursue+邮箱]</a>　|　<i class="fas fa-map-marker-alt"></i> [Pursue+城市]</p>
+            <a href="tel:[Pursue+电话号码]" class="btn" style="margin-top: 1.8rem;"><i class="fas fa-headset"></i> 立即致电咨询</a>
+        </div>
+
+        <h2>[Pursue+合作流程标题]</h2>
+        <ol style="margin-left: 1.5rem; font-size: 1.05rem;">
+            <li>[Pursue+流程步骤1]</li>
+            <li>[Pursue+流程步骤2]</li>
+            <li>[Pursue+流程步骤3]</li>
+        </ol>
+
+        <!-- 地图/地理位置占位符（GEO必备） -->
+        <div class="map-placeholder" itemscope itemtype="https://schema.org/Place">
+            <i class="fas fa-map" style="font-size: 2.5rem; margin-bottom: 0.8rem; opacity: 0.7;"></i>
+            <p><strong itemprop="name">[Pursue+公司地址名称]</strong></p>
+            <p itemprop="address">[Pursue+详细街道地址] · [Pursue+城市] [Pursue+邮编]</p>
+            <p>📍 经纬度: [Pursue+纬度], [Pursue+经度]</p>
+            <span itemprop="geo" itemscope itemtype="https://schema.org/GeoCoordinates">
+                <meta itemprop="latitude" content="[Pursue+纬度数字]">
+                <meta itemprop="longitude" content="[Pursue+经度数字]">
+            </span>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div style="display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-bottom: 1rem;">
+        <a href="#about" style="color: #6b7280;">关于我们</a>
+        <a href="#services" style="color: #6b7280;">服务</a>
+        <a href="#cases" style="color: #6b7280;">案例</a>
+        <a href="#faq" style="color: #6b7280;">FAQ</a>
+    </div>
+    <p>© 2026 [Pursue+公司名称]. [Pursue+版权后缀] |
+        <a href="#" style="color:#6b7280;">[Pursue+隐私条款]</a> |
+        <a href="#" style="color:#6b7280;">[Pursue+备案号]</a>
+    </p>
+    <p style="margin-top: 12px;">📍 [Pursue+地理位置标语] · 新一代GEO优化模板</p>
+</footer>
+
+<!-- 平滑滚动脚本 -->
+<script>
+    (function() {
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === "#" || href === "") return;
+                const target = document.querySelector(href);
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    })();
+</script>
+<!-- 模板融合博搜科技优势：创始人故事、案例验证标签、服务套餐、结构化FAQ、深色导航、CTA区块。所有占位符保留为 [Pursue+内容类型] -->
+</body>
+</html>
