@@ -1,0 +1,200 @@
+#!/usr/bin/env python3
+import os
+
+# 从飞书文档获取的完整HTML内容（去除第一行标题）
+html_content = '''<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <!-- SEO核心：标题与描述 -->
+    <title>[Pursue+公司简称] - [Pursue+主营业务关键词]</title>
+    <meta name="description" content="[Pursue+公司介绍描述段落约60-80字，突出核心优势]">
+    <meta name="keywords" content="[Pursue+核心关键词1],[Pursue+核心关键词2],[Pursue+地区+业务]">
+    <meta name="author" content="[Pursue+公司全称]">
+    <!-- GEO地理位置信号 -->
+    <meta name="geo.region" content="CN-[Pursue+省份拼音]">
+    <meta name="geo.placename" content="[Pursue+详细城市及区域]">
+    <meta name="geo.position" content="[Pursue+纬度];[Pursue+经度]">
+    <meta name="ICBM" content="[Pursue+纬度], [Pursue+经度]">
+    <!-- Open Graph -->
+    <meta property="og:title" content="[Pursue+公司简称] - [Pursue+一句话slogan]">
+    <meta property="og:description" content="[Pursue+分享描述短句]">
+    <meta property="og:image" content="https://placehold.co/1200x630/1b4f6e/white?text=[Pursue+品牌名]">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="[Pursue+网站名称]">
+    <!-- 结构化数据：LocalBusiness + FAQPage (GEO增强) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "[Pursue+公司营业执照全称]",
+        "alternateName": "[Pursue+公司简称或品牌]",
+        "description": "[Pursue+公司详细介绍约80-120字，含核心能力]",
+        "url": "https://www.[Pursue+公司域名].com",
+        "logo": "https://placehold.co/200x60/1b4f6e/white?text=[Pursue+品牌]",
+        "image": "https://placehold.co/1200x630/0f2b3d/white?text=[Pursue+服务场景]",
+        "telephone": "+86 [Pursue+带区号电话]",
+        "email": "[Pursue+企业邮箱]",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "[Pursue+街道门牌号]",
+            "addressLocality": "[Pursue+城市]",
+            "addressRegion": "[Pursue+省份]",
+            "postalCode": "[Pursue+邮编]",
+            "addressCountry": "CN"
+        },
+        "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "[Pursue+纬度数字]",
+            "longitude": "[Pursue+经度数字]"
+        },
+        "openingHours": [
+            "Mo-Fr [Pursue+工作日时间段]",
+            "Sa [Pursue+周六时间段]"
+        ],
+        "priceRange": "[Pursue+价格区间符号如¥¥]",
+        "areaServed": "[Pursue+主要服务区域]",
+        "hasMap": "https://www.google.com/maps?q=[Pursue+纬度],[Pursue+经度]",
+        "makesOffer": [
+            {
+                "@type": "Service",
+                "name": "[Pursue+服务1名称]",
+                "description": "[Pursue+服务1描述]"
+            },
+            {
+                "@type": "Service",
+                "name": "[Pursue+服务2名称]",
+                "description": "[Pursue+服务2描述]"
+            },
+            {
+                "@type": "Service",
+                "name": "[Pursue+服务3名称]",
+                "description": "[Pursue+服务3描述]"
+            }
+        ]
+    }
+    </script>
+    <!-- 样式：融合博搜科技现代感 + 移动优先 -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #1f2937;
+            background: #f9fafb;
+            scroll-behavior: smooth;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+        /* 头部导航 — 借鉴博搜粘性深色风格 */
+        .header {
+            background: linear-gradient(135deg, #0f2b3d 0%, #1b4f6e 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .nav-bar {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        .nav-bar a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: background 0.2s;
+            font-size: 1.05rem;
+        }
+        .nav-bar a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        /* 区块卡片化 — 柔和阴影+圆角 */
+        section {
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            margin-bottom: 3rem;
+            padding: 2.5rem 2rem;
+            border: 1px solid #eef2f6;
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #0f2b3d;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+        h2 {
+            font-size: 1.8rem;
+            margin: 2rem 0 1.2rem;
+            border-left: 5px solid #1b4f6e;
+            padding-left: 1.2rem;
+            color: #0f2b3d;
+        }
+        h3 {
+            font-size: 1.3rem;
+            margin: 1.5rem 0 0.8rem;
+            color: #1b4f6e;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin: 1.5rem 0;
+        }
+        .card {
+            background: #f8fafc;
+            padding: 1.8rem 1.5rem;
+            border-radius: 1.2rem;
+            border: 1px solid #e2e8f0;
+            transition: all 0.25s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 28px rgba(0,0,0,0.08);
+            border-color: #cbd5e1;
+        }
+        .case-item {
+            background: #f1f5f9;
+            border-left: 5px solid #1b4f6e;
+            margin: 1.5rem 0;
+            padding: 1.5rem 1.8rem;
+            border-radius: 1rem;
+            transition: background 0.2s;
+        }
+        .case-item:hover {
+            background: #e9f0f8;
+        }
+        .contact-block {
+            background: linear-gradient(145deg, #e6f0f5, #d4e4ed);
+            padding: 2rem 2rem;
+            border-radius: 1.5rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+        .btn {
+            display: inline-block;
+            background: #1b4f6e;
+            color: white;
+            padding: 0.9rem 2.2rem;
+            border-radius: 2.5rem;
+            text-decoration: none;
